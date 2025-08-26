@@ -24,6 +24,9 @@ vmalert-linux-arm64-prod:
 vmalert-linux-ppc64le-prod:
 	APP_NAME=vmalert $(MAKE) app-via-docker-linux-ppc64le
 
+vmalert-linux-loong64-prod:
+	APP_NAME=vmalert $(MAKE) app-via-docker-linux-loong64
+
 vmalert-linux-386-prod:
 	APP_NAME=vmalert $(MAKE) app-via-docker-linux-386
 

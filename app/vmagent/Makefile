@@ -21,6 +21,9 @@ vmagent-linux-arm-prod:
 vmagent-linux-arm64-prod:
 	APP_NAME=vmagent $(MAKE) app-via-docker-linux-arm64
 
+vmagent-linux-loong64-prod:
+	APP_NAME=vmagent $(MAKE) app-via-docker-linux-loong64
+
 vmagent-linux-ppc64le-prod:
 	APP_NAME=vmagent $(MAKE) app-via-docker-linux-ppc64le
 
@@ -59,6 +62,9 @@ package-vmagent-arm64:
 
 package-vmagent-ppc64le:
 	APP_NAME=vmagent $(MAKE) package-via-docker-ppc64le
+
+package-vmagent-loong64:
+	APP_NAME=vmagent $(MAKE) package-via-docker-loong64
 
 package-vmagent-386:
 	APP_NAME=vmagent $(MAKE) package-via-docker-386
