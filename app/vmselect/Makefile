@@ -31,6 +31,9 @@ vmselect-linux-arm64-prod:
 vmselect-linux-ppc64le-prod:
 	APP_NAME=vmselect $(MAKE) app-via-docker-linux-ppc64le
 
+vmselect-linux-loong64-prod:
+	APP_NAME=vmselect $(MAKE) app-via-docker-linux-loong64
+
 vmselect-linux-386-prod:
 	APP_NAME=vmselect $(MAKE) app-via-docker-linux-386
 

@@ -31,6 +31,9 @@ vmstorage-linux-arm64-prod:
 vmstorage-linux-ppc64le-prod:
 	APP_NAME=vmstorage $(MAKE) app-via-docker-linux-ppc64le
 
+vmstorage-linux-loong64-prod:
+	APP_NAME=vmstorage $(MAKE) app-via-docker-linux-loong64
+
 vmstorage-linux-386-prod:
 	APP_NAME=vmstorage $(MAKE) app-via-docker-linux-386
 

@@ -27,6 +27,9 @@ vminsert-linux-arm64-prod:
 vminsert-linux-ppc64le-prod:
 	APP_NAME=vminsert $(MAKE) app-via-docker-linux-ppc64le
 
+vminsert-linux-loong64-prod:
+	APP_NAME=vminsert $(MAKE) app-via-docker-linux-loong64
+
 vminsert-linux-386-prod:
 	APP_NAME=vminsert $(MAKE) app-via-docker-linux-386
 

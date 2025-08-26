@@ -1,11 +1,11 @@
 # All these commands must run from repository root.
 
-DOCKER_NAMESPACE ?= victoriametrics
+DOCKER_NAMESPACE ?= lcr.loongnix.cn/victoriametrics
 
-ROOT_IMAGE ?= alpine:3.18.4
-CERTS_IMAGE := alpine:3.18.4
+ROOT_IMAGE ?= lcr.loongnix.cn/library/alpine:3.21
+CERTS_IMAGE := lcr.loongnix.cn/library/alpine:3.21
 
-GO_BUILDER_IMAGE := golang:1.21.4-alpine
+GO_BUILDER_IMAGE := lcr.loongnix.cn/library/golang:1.21-alpine
 BUILDER_IMAGE := local/builder:2.0.0-$(shell echo $(GO_BUILDER_IMAGE) | tr :/ __)-1
 BASE_IMAGE := local/base:1.1.4-$(shell echo $(ROOT_IMAGE) | tr :/ __)-$(shell echo $(CERTS_IMAGE) | tr :/ __)
 DOCKER ?= docker
@@ -87,6 +87,17 @@ publish-via-docker: \
 		--push \
 		bin
 
+publish-via-docker-loong64:
+	$(DOCKER) build \
+        --build-arg certs_image=$(CERTS_IMAGE) \
+        --build-arg root_image=$(ROOT_IMAGE) \
+        --build-arg APP_NAME=$(APP_NAME) \
+        --build-arg TARGETARCH=loong64 \
+        --tag $(DOCKER_NAMESPACE)/$(APP_NAME):$(PKG_TAG)$(RACE) \
+        --tag $(DOCKER_NAMESPACE)/$(APP_NAME):$(LATEST_TAG)$(RACE) \
+        -f app/$(APP_NAME)/multiarch/Dockerfile \
+        bin
+
 run-via-docker: package-via-docker
 	$(DOCKER_RUN) -it --rm \
 		--user $(shell id -u):$(shell id -g) \
@@ -117,6 +128,9 @@ app-via-docker-linux-arm64:
 
 app-via-docker-linux-ppc64le:
 	CGO_ENABLED=0 GOOS=linux GOARCH=ppc64le $(MAKE) app-via-docker-goos-goarch
+
+app-via-docker-linux-loong64:
+	CGO_ENABLED=0 GOOS=linux GOARCH=loong64 $(MAKE) app-via-docker-goos-goarch
 
 app-via-docker-linux-386:
 	CGO_ENABLED=0 GOOS=linux GOARCH=386 $(MAKE) app-via-docker-goos-goarch
